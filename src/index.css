@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --color-dark-950: #0a0a0f;
+  --color-dark-900: #111118;
+  --color-dark-800: #1a1a24;
+  --color-dark-700: #252533;
+  --color-dark-600: #32324a;
+  --color-dark-500: #4a4a6a;
+  --color-dark-400: #6b6b8a;
+  --color-dark-300: #9494b0;
+  --color-dark-200: #c0c0d4;
+  --color-dark-100: #e0e0ec;
+  --color-accent-500: #6366f1;
+  --color-accent-400: #818cf8;
+  --color-accent-600: #4f46e5;
+  --color-accent-glow: rgba(99, 102, 241, 0.15);
+  --color-purple-500: #a855f7;
+  --color-purple-400: #c084fc;
+  --color-success-500: #22c55e;
+  --color-warning-500: #eab308;
+  --color-danger-500: #ef4444;
+}
+
+/* Global resets */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dark-600) transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dark-950);
+  color: var(--color-dark-100);
+  overflow-x: hidden;
+}
+
+/* CodeMirror overrides */
+.cm-editor {
+  height: 100% !important;
+  font-size: 14px !important;
+  background: transparent !important;
+}
+
+.cm-editor .cm-scroller {
+  font-family: var(--font-mono) !important;
+  padding: 8px 0 !important;
+}
+
+.cm-editor .cm-gutters {
+  background: var(--color-dark-900) !important;
+  border-right: 1px solid var(--color-dark-700) !important;
+  color: var(--color-dark-500) !important;
+}
+
+.cm-editor .cm-activeLineGutter {
+  background: var(--color-accent-glow) !important;
+  color: var(--color-accent-400) !important;
+}
+
+.cm-editor .cm-activeLine {
+  background: rgba(99, 102, 241, 0.06) !important;
+}
+
+.cm-editor .cm-selectionBackground {
+  background: rgba(99, 102, 241, 0.2) !important;
+}
+
+.cm-editor.cm-focused .cm-selectionBackground {
+  background: rgba(99, 102, 241, 0.3) !important;
+}
+
+.cm-editor .cm-cursor {
+  border-left-color: var(--color-accent-400) !important;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(26, 26, 36, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.glass-strong {
+  background: rgba(26, 26, 36, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15), 0 0 60px rgba(99, 102, 241, 0.05);
+}
+
+.glow-accent-strong {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.25), 0 0 80px rgba(99, 102, 241, 0.1);
+}
+
+/* Preview device frames */
+.preview-frame {
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast animation */
+@keyframes toast-in {
+  0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toast-out {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+
+.toast-enter {
+  animation: toast-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast-exit {
+  animation: toast-out 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #6366f1);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle background pattern */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Resize handle */
+.resize-handle {
+  cursor: col-resize;
+  position: relative;
+}
+
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 32px;
+  background: var(--color-dark-600);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.resize-handle:hover::after {
+  background: var(--color-accent-500);
+}
